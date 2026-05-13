@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cute Skin Co. Bolivia — Tu Piel, Nuestra Pasión</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<style>
+ :root{
+  --sky:      #3b8fe8;
+  --sky-lt:   #56c0e8;
+  --sky-bg:   #e8f4fd;
+  --navy:     #1a3a5c;
+  --navy2:    #1e4a7a;
+  --gold:     #c9926a;
+  --white:    #ffffff;
+  --cream:    #f5ede6;
+  --cream-lt: #faf5f1;
+  --ink:      #2c2c2c;
+  --rose:     #fce8e2;
+  --accent:   #e8a87c;
+}
+
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;cursor:none;}
+
+
+/* ── CURSOR ── */
+.cur{width:10px;height:10px;background:var(--sky);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .08s;}
+.cur-r{width:34px;height:34px;border:2px solid var(--sky);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .12s;opacity:.5;}
+.cur-r.big{width:56px;height:56px;opacity:.52;border-color:var(--gold);}
+
+/* ── NAV ── */
+.site-nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:1.1rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all .4s;
+}
+.site-nav.scrolled{
+  background:rgba(245,237,230,.97);
+  backdrop-filter:blur(18px);
+  box-shadow:0 2px 24px rgba(59,143,232,.10);
+  padding:.75rem 3rem;
+}
+.nav-logo-img{height:48px;width:48px;border-radius:50%;object-fit:cover;box-shadow:0 2px 12px rgba(46,170,220,.3);}
+.nav-brand{
+  font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;
+  color:#fff;letter-spacing:-.3px;margin-left:.6rem;
+  transition:color .3s;
+}
+.nav-brand span{color:var(--gold);}
+.site-nav.scrolled .nav-brand{color:var(--navy);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{
+  color:rgba(255,255,255,.85);text-decoration:none;
+  font-size:.82rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+  transition:color .25s;
+}
+.site-nav.scrolled .nav-links a{color:var(--navy2);}
+.nav-links a:hover{color:var(--gold);}
+.site-nav.scrolled .nav-links a:hover{color:var(--sky);}
+.btn-nav{
+  background:var(--gold);color:#fff;
+  border:none;border-radius:30px;padding:.5rem 1.4rem;
+  font-size:.8rem;font-weight:800;letter-spacing:.3px;
+  cursor:none;transition:all .3s;text-decoration:none;
+  font-family:'Nunito',sans-serif;
+}
+.btn-nav:hover{background:var(--navy);color:#fff;transform:translateY(-2px);}
+
+/* ── HERO ── */
+#inicio{
+  min-height:100vh;position:relative;
+  display:flex;align-items:center;overflow:hidden;
+  background:linear-gradient(145deg, #0d2644 0%, var(--navy2) 45%, var(--sky) 100%);
+}
+.hero-bubbles{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.bubble{
+  position:absolute;border-radius:50%;
+  background:rgba(255,255,255,.06);
+  animation:rise linear infinite;
+}
+.bubble:nth-child(1){width:80px;height:80px;left:10%;animation-duration:14s;animation-delay:0s;}
+.bubble:nth-child(2){width:40px;height:40px;left:25%;animation-duration:10s;animation-delay:2s;}
+.bubble:nth-child(3){width:120px;height:120px;left:55%;animation-duration:17s;animation-delay:1s;}
+.bubble:nth-child(4){width:60px;height:60px;left:75%;animation-duration:12s;animation-delay:3s;}
+.bubble:nth-child(5){width:30px;height:30px;left:88%;animation-duration:9s;animation-delay:.5s;}
+@keyframes rise{from{transform:translateY(110vh) scale(1);}to{transform:translateY(-10vh) scale(1.1);opacity:0;}}
+
+.hero-blob{
+  position:absolute;right:-120px;top:50%;transform:translateY(-50%);
+  width:650px;height:650px;border-radius:50%;
+  background:radial-gradient(ellipse, rgba(200,236,250,.15) 0%, transparent 70%);
+  animation:pulse 6s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:translateY(-50%) scale(1);}50%{transform:translateY(-50%) scale(1.06);}}
+
+.hero-inner{position:relative;z-index:2;padding:0 5rem;}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-size:.72rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.4rem;
+}
+.hero-kicker::before{content:'';width:24px;height:2px;background:var(--gold);border-radius:2px;}
+.hero-h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(3rem,7vw,6rem);
+  font-weight:800;color:#fff;line-height:.95;
+  letter-spacing:-2px;margin-bottom:1.4rem;
+}
+.hero-h1 em{color:var(--sky-lt);font-style:italic;display:block;}
+.hero-sub{
+  font-size:.98rem;color:rgba(255,255,255,.65);
+  max-width:400px;line-height:1.9;margin-bottom:2.5rem;font-weight:400;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;}
+.btn-hero-p{
+  background:var(--gold);color:#fff;border:none;
+  border-radius:40px;padding:.85rem 2rem;
+  font-weight:800;font-size:.88rem;transition:all .3s;
+  text-decoration:none;cursor:none;font-family:'Nunito',sans-serif;
+  box-shadow:0 6px 24px rgba(201,160,49,.35);
+}
+.btn-hero-p:hover{background:#fff;color:var(--navy);transform:translateY(-3px);box-shadow:0 12px 32px rgba(201,160,49,.3);}
+.btn-hero-g{
+  background:transparent;color:rgba(255,255,255,.8);
+  border:2px solid rgba(255,255,255,.25);
+  border-radius:40px;padding:.85rem 2rem;font-size:.88rem;font-weight:700;
+  transition:all .3s;text-decoration:none;cursor:none;
+}
+.btn-hero-g:hover{border-color:var(--sky-lt);color:var(--sky-lt);}
+
+/* logo hero flotante */
+.hero-logo-float{
+  position:absolute;right:8%;top:50%;transform:translateY(-50%);
+  z-index:3;
+  animation:floatY 5s ease-in-out infinite;
+  filter:drop-shadow(0 20px 40px rgba(0,0,0,.3));
+}
+.hero-logo-float img{width:320px;height:320px;object-fit:contain;}
+@keyframes floatY{0%,100%{transform:translateY(-50%);}50%{transform:translateY(calc(-50% - 16px));}}
+
+.hero-stats{
+  position:absolute;bottom:3rem;left:5rem;z-index:3;
+  display:flex;gap:3rem;
+}
+.stat .num{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;color:var(--sky-lt);display:block;}
+.stat .lbl{font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);}
+
+/* scroll cue */
+.scroll-cue{
+  position:absolute;bottom:2.5rem;right:5rem;z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  color:rgba(255,255,255,.35);font-size:.68rem;letter-spacing:2px;text-transform:uppercase;
+}
+.scroll-arrow{
+  width:28px;height:28px;border:1.5px solid rgba(255,255,255,.2);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:.7rem;animation:arrowBounce 1.5s ease-in-out infinite;
+}
+@keyframes arrowBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(5px);}}
+
+/* ── SECCIÓN label/título ── */
+.s-tag{
+  display:inline-block;font-size:.68rem;font-weight:800;
+  letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--sky);margin-bottom:.6rem;
+}
+.s-h{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(1.9rem,3.5vw,2.8rem);
+  font-weight:800;letter-spacing:-1px;line-height:1.1;
+  color:var(--navy);
+}
+.s-body{font-size:.9rem;color:#5a7080;line-height:1.9;max-width:500px;}
+
+/* ── PRODUCTOS ── */
+#productos{background:var(--cream-lt);padding:3.5rem 0;}
+.prod-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;background:#e0eaf2;
+}
+.prod-img{
+  width:100%;
+  height:220px;
+  object-fit:contain;
+  margin-bottom:1rem;
+  transition:transform .3s;
+}
+
+.prod-card:hover .prod-img{
+  transform:scale(1.05);
+}
+.prod-card{
+  background:var(--cream-lt);padding:2rem 2rem 1.8rem;
+  position:relative;overflow:hidden;
+  transition:background .3s;cursor:none;
+}
+.prod-card:hover{background:var(--sky-bg);}
+.prod-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--sky),var(--navy));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .4s cubic-bezier(.25,.8,.25,1);
+}
+.prod-card:hover::before{transform:scaleX(1);}
+.prod-emo{font-size:2.8rem;display:block;margin-bottom:1rem;}
+.prod-cat{
+  font-size:.62rem;font-weight:800;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--sky);margin-bottom:.3rem;
+}
+.prod-nom{
+  font-family:'Syne',sans-serif;font-size:1.1rem;
+  font-weight:800;color:var(--navy);margin-bottom:.5rem;
+}
+.prod-desc{font-size:.82rem;color:#7a8fa0;line-height:1.75;margin-bottom:1.2rem;}
+.prod-footer-row{display:flex;justify-content:space-between;align-items:center;}
+.prod-price{
+  font-family:'Syne',sans-serif;font-size:1.25rem;
+  font-weight:800;color:var(--sky);
+}
+.prod-price-old{font-size:.75rem;color:#bbb;text-decoration:line-through;margin-left:.3rem;}
+.btn-agregar{
+  background:var(--navy);color:#fff;border:none;
+  border-radius:10px;padding:.42rem 1rem;font-size:.78rem;font-weight:700;
+  transition:background .25s;cursor:none;font-family:'Nunito',sans-serif;
+}
+.btn-agregar:hover{background:var(--sky);}
+
+/* ── ASESORATE ── */
+#asesorate{
+  position:relative;overflow:hidden;padding:4rem 0;
+  background:linear-gradient(145deg, #0d2644 0%, var(--navy) 50%, var(--navy2) 100%);
+}
+.ases-deco{
+  position:absolute;right:-80px;bottom:-80px;
+  width:500px;height:500px;border-radius:50%;
+  background:rgba(46,170,220,.08);
+  border:1px solid rgba(46,170,220,.1);
+  pointer-events:none;
+}
+.ases-deco2{
+  position:absolute;left:-60px;top:-60px;
+  width:300px;height:300px;border-radius:50%;
+  background:rgba(201,160,49,.05);
+  pointer-events:none;
+}
+.ases-tag{font-size:.68rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;display:block;}
+.ases-h{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;color:#fff;letter-spacing:-1px;line-height:1.1;margin-bottom:1.2rem;}
+.ases-sub{font-size:.9rem;color:rgba(255,255,255,.55);line-height:1.9;max-width:380px;margin-bottom:2rem;}
+.ben-item{display:flex;gap:.9rem;align-items:flex-start;margin-bottom:1.3rem;}
+.ben-icon{
+  width:44px;height:44px;border-radius:14px;flex-shrink:0;
+  background:rgba(46,170,220,.15);border:1px solid rgba(46,170,220,.2);
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+}
+.ben-item h6{font-size:.88rem;color:#fff;margin-bottom:.15rem;font-weight:700;}
+.ben-item p{font-size:.78rem;color:rgba(255,255,255,.5);margin:0;line-height:1.6;}
+
+/* form */
+.form-box{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:24px;padding:2.8rem;
+  backdrop-filter:blur(12px);
+}
+.form-box h4{
+  font-family:'Syne',sans-serif;font-size:1.35rem;
+  font-weight:800;color:#fff;margin-bottom:1.5rem;
+}
+.form-box input,
+.form-box select,
+.form-box textarea{
+  background:rgba(255,255,255,.07) !important;
+  border:1px solid rgba(255,255,255,.12) !important;
+  color:#fff !important;border-radius:12px !important;
+  padding:.8rem 1.1rem !important;font-size:.86rem !important;
+  font-family:'Nunito',sans-serif;transition:border-color .25s;
+}
+.form-box input:focus,
+.form-box select:focus{
+  border-color:var(--sky) !important;box-shadow:none !important;
+}
+.form-box input::placeholder{color:rgba(255,255,255,.35) !important;}
+.form-box select option{background:#0d1a4a;color:#fff;}
+.lbl{color:rgba(255,255,255,.6);font-size:.78rem;font-weight:700;letter-spacing:.4px;margin-bottom:.4rem;}
+.btn-enviar{
+  background:linear-gradient(135deg,var(--gold),#e8c060);
+  color:var(--navy2);border:none;border-radius:40px;
+  padding:1rem 2.5rem;font-weight:900;font-size:.9rem;
+  width:100%;transition:all .3s;cursor:none;
+  font-family:'Nunito',sans-serif;
+  box-shadow:0 6px 28px rgba(201,160,49,.3);
+}
+.btn-enviar:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(201,160,49,.4);}
+
+/* ── LÍNEAS ── */
+#lineas{background:var(--sky-bg);padding:3.5rem 0;}
+.pills-wrap .nav-pills{gap:.5rem;flex-wrap:wrap;margin-bottom:1.8rem;}
+.pills-wrap .nav-link{
+  background:var(--cream-lt);color:var(--navy);
+  border:2px solid rgba(59,143,232,.2);
+  border-radius:30px;padding:.45rem 1.2rem;
+  font-size:.82rem;font-weight:700;
+  transition:all .25s;cursor:none;
+}
+.pills-wrap .nav-link.active{
+  background:var(--sky);color:#fff;border-color:var(--sky);
+}
+.lin-card{
+  background:var(--cream-lt);border-radius:22px;overflow:hidden;
+  box-shadow:0 2px 24px rgba(59,143,232,.07);
+  transition:all .35s;height:100%;
+}
+.lin-card:hover{transform:translateY(-8px);box-shadow:0 20px 48px rgba(46,170,220,.15);}
+.lin-img{
+  height:190px;display:flex;align-items:center;
+  justify-content:center;font-size:5rem;
+}
+.lin-body{padding:1.4rem 1.5rem;}
+.lin-cat{font-size:.62rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--sky);margin-bottom:.3rem;}
+.lin-nom{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:800;color:var(--navy);margin-bottom:.4rem;}
+.lin-desc{font-size:.81rem;color:#7a8fa0;line-height:1.7;margin-bottom:1rem;}
+.lin-price{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;color:var(--sky);}
+.btn-lin{
+  border:2px solid var(--navy);color:var(--navy);background:transparent;
+  border-radius:30px;padding:.38rem 1rem;font-size:.78rem;font-weight:700;
+  transition:all .25s;cursor:none;font-family:'Nunito',sans-serif;
+}
+.btn-lin:hover{background:var(--navy);color:#fff;}
+
+/* ── CONTACTO ── */
+#contacto{background:var(--cream);padding:3.5rem 0;}
+.ct-box{
+  background:var(--sky-bg);border-radius:20px;
+  padding:2rem;border:1px solid rgba(59,143,232,.12);
+}
+.ct-row{display:flex;gap:.9rem;align-items:center;padding:.9rem 0;border-bottom:1px solid rgba(46,170,220,.1);}
+.ct-row:last-child{border:none;}
+.ct-icon{
+  width:44px;height:44px;border-radius:14px;
+  background:linear-gradient(135deg,var(--sky),var(--navy));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+.ct-lbl{font-size:.68rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#aac;margin-bottom:.12rem;}
+.ct-val{font-size:.9rem;font-weight:700;color:var(--navy);}
+.map-placeholder{
+  background:linear-gradient(135deg,#cce8f8 0%,var(--sky-bg) 100%);
+  border-radius:20px;height:280px;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;border:2px dashed rgba(59,143,232,.2);
+  margin-bottom:1.5rem;
+}
+.map-placeholder .pin{font-size:3rem;display:block;animation:pinBounce .9s ease-in-out infinite alternate;}
+@keyframes pinBounce{from{transform:translateY(0);}to{transform:translateY(-8px);}}
+.social-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem;}
+.s-pill{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:var(--sky-bg);border:1.5px solid rgba(59,143,232,.25);
+  border-radius:30px;padding:.45rem 1rem;font-size:.8rem;font-weight:700;
+  color:var(--navy);text-decoration:none;transition:all .25s;
+}
+.s-pill:hover{background:var(--sky);color:#fff;border-color:var(--sky);}
+.hash-box{
+  background:linear-gradient(135deg,var(--navy),var(--sky));
+  border-radius:16px;padding:1.3rem 1.5rem;margin-top:1.2rem;
+}
+.hash-box .h-label{font-size:.68rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:.2rem;}
+.hash-box .h-val{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:#fff;}
+.hash-box .h-desc{font-size:.78rem;color:rgba(255,255,255,.6);margin-top:.2rem;}
+
+/* msg form */
+.msg-form input,
+.msg-form textarea{
+  background:var(--cream-lt);
+  border:1.5px solid rgba(59,143,232,.18);border-radius:12px;
+  font-size:.86rem;padding:.8rem 1rem;font-family:'Nunito',sans-serif;
+  transition:border-color .25s;
+}
+.msg-form input:focus,
+.msg-form textarea:focus{border-color:var(--sky);box-shadow:none;outline:none;}
+.btn-msg{
+  background:linear-gradient(135deg,var(--sky),var(--navy));
+  color:#fff;border:none;border-radius:40px;
+  padding:.9rem 2.2rem;font-weight:800;font-size:.88rem;
+  width:100%;cursor:none;transition:all .3s;font-family:'Nunito',sans-serif;
+  box-shadow:0 6px 24px rgba(46,170,220,.25);
+}
+.btn-msg:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(46,170,220,.3);}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--navy);padding:4rem 0 2rem;
+  border-top:3px solid var(--sky);
+}
+.ft-brand{display:flex;align-items:center;gap:.7rem;margin-bottom:.4rem;}
+.ft-logo{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid rgba(46,170,220,.3);}
+.ft-name{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:#fff;}
+.ft-name span{color:var(--gold);}
+.ft-slogan{font-size:.78rem;font-style:italic;color:var(--gold);margin-left:56px;}
+footer h6{font-size:.68rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:1rem;}
+footer a{color:rgba(255,255,255,.45);text-decoration:none;font-size:.84rem;display:block;margin-bottom:.45rem;transition:color .2s;}
+footer a:hover{color:var(--sky);}
+footer hr{border-color:rgba(255,255,255,.06);}
+.ft-copy{font-size:.74rem;color:rgba(255,255,255,.25);text-align:center;}
+
+/* ── MODALES / OFFCANVAS ── */
+.modal-header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border:none;}
+.modal-title{font-family:'Syne',sans-serif;font-weight:800;}
+.modal-header .btn-close{filter:invert(1);}
+.modal-content{border-radius:20px;overflow:hidden;border:none;background:var(--cream-lt);}
+.offcanvas-header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;}
+.offcanvas-title{font-family:'Syne',sans-serif;font-weight:800;}
+.offcanvas-header .btn-close{filter:invert(1);}
+.list-group-item{border-color:rgba(59,143,232,.1);font-size:.84rem;font-weight:600;color:var(--navy);background:var(--cream-lt);}
+.offcanvas{background:var(--cream-lt);}
+
+/* ── ANIMACIONES ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+.fu{opacity:0;}
+.fu.visible{animation:fadeUp .7s ease forwards;}
+.d1{animation-delay:.08s;}
+.d2{animation-delay:.18s;}
+.d3{animation-delay:.28s;}
+.d4{animation-delay:.38s;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:992px){
+  .hero-logo-float{display:none;}
+  .hero-inner{padding:0 2rem;}
+  .hero-stats{left:2rem;}
+  .site-nav{padding:1rem 1.5rem;}
+  .site-nav.scrolled{padding:.7rem 1.5rem;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .prod-strip{grid-template-columns:1fr;}
+  .hero-h1{font-size:2.8rem;}
+  .hero-stats{display:none;}
+  .scroll-cue{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="site-nav" id="nav">
+  <a href="#inicio" class="d-flex align-items-center text-decoration-none">
+    <img src="img.png" alt="Logo Cute Skin Co." class="nav-logo-img"/>
+    <span class="nav-brand ms-2">Cute Skin<span>&</span>Co</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#asesorate">Asesórate</a></li>
+    <li><a href="#lineas">Líneas NIVEA</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#asesorate" class="btn-nav">Asesórate gratis✨</a>
+</nav>
+<!-- ══ HERO ══ -->
+<section id="inicio">
+  <div class="hero-bubbles">
+    <div class="bubble"></div><div class="bubble"></div>
+    <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+  </div>
+  <div class="hero-blob"></div>
+  <div class="hero-inner fu d1">
+    <div class="hero-kicker">Bolivia· La Paz · Distribuidora Oficial NIVEA</div>
+    <h1 class="hero-h1">
+      Tu piel<br/>
+      <em>merece</em>
+      lo mejor.
+    </h1>
+    <p class="hero-sub">Somos el espacio donde NIVEA se vive, no solo se compra. Asesoría real, productos auténticos y una experiencia diseñada para vos.</p>
+    <div class="hero-btns">
+      <a href="#productos" class="btn-hero-p">Ver productos</a>
+      <a href="#asesorate" class="btn-hero-g">Diagnóstico gratis →</a>
+    </div>
+  </div>
+  <div class="hero-logo-float">
+    <img src="img.png" alt="Cute Skin Co."/>
+  </div>
+  <div class="scroll-cue">
+    <div class="scroll-arrow">↓</div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<!-- ══ PRODUCTOS ══ -->
+<section id="productos">
+  <div class="container mb-4 pt-4 mt-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+      <div>
+        <span class="s-tag">Nuestros favoritos</span>
+        <h2 class="s-h">Productos<br/>destacados.</h2>
+      </div>
+      <button class="btn-hero-g" style="color:var(--navy);border-color:rgba(46,170,220,.3);font-size:.82rem;padding:.6rem 1.4rem;" data-bs-toggle="offcanvas" data-bs-target="#catalogoCanvas">
+        Ver catálogo →
+      </button>
+    </div>
+  </div>
+  <div class="prod-strip container-fluid px-0">
+    <div class="prod-card fu">
+      <img src="img1.jpg" class="prod-img">
+      
+      <div class="prod-cat">Hidratación · Estrella</div>
+      <div class="prod-nom">NIVEA Crème Tapa Azul</div>
+      <p class="prod-desc">La crema más icónica del mundo. Eucerit® patentado para hidratación profunda y duradera en rostro, manos y cuerpo.</p>
+      <div class="prod-footer-row">
+        <span class="prod-price">Bs. 45 <span class="prod-price-old">Bs. 58</span></span>
+        <button class="btn-agregar" data-bs-toggle="modal" data-bs-target="#mProd">+ Agregar</button>
+      </div>
+    </div>
+    <div class="prod-card fu d1">
+       <img src="img2.png" class="prod-img">
+      <div class="prod-cat">Anti-Manchas · Premium</div>
+      <div class="prod-nom">NIVEA Luminous 630®</div>
+      <p class="prod-desc">Tecnología patentada que reduce manchas hasta 45% en 4 semanas. El sérum más avanzado de la línea facial.</p>
+      <div class="prod-footer-row">
+        <span class="prod-price">Bs. 120</span>
+        <button class="btn-agregar" data-bs-toggle="modal" data-bs-target="#mProd">+ Agregar</button>
+      </div>
+    </div>
+    <div class="prod-card fu d2">
+       <img src="img2.jpg" class="prod-img">
+      <div class="prod-cat">Anti-Edad · Q10</div>
+      <div class="prod-nom">NIVEA Q10 Power</div>
+      <p class="prod-desc">Coenzima Q10 + creatina para reducir visiblemente las arrugas en 2 semanas. Firmeza y luminosidad desde el primer uso.</p>
+      <div class="prod-footer-row">
+        <span class="prod-price">Bs. 135</span>
+        <button class="btn-agregar" data-bs-toggle="modal" data-bs-target="#mProd">+ Agregar</button>
+      </div>
+    </div>
+    <div class="prod-card fu">
+      <img src="img3.jpg" class="prod-img">
+      <div class="prod-cat">Solar · SPF50</div>
+      <div class="prod-nom">NIVEA Sun Protect SPF50</div>
+      <p class="prod-desc">Protección UVA/UVB invisible de secado rápido. Imprescindible en La Paz por la alta exposición solar de la altitud.</p>
+      <div class="prod-footer-row">
+        <span class="prod-price">Bs. 95 <span class="prod-price-old">Bs. 110</span></span>
+        <button class="btn-agregar" data-bs-toggle="modal" data-bs-target="#mProd">+ Agregar</button>
+      </div>
+    </div>
+    <div class="prod-card fu d1">
+       <img src="img4.jpg" class="prod-img"><span class="prod-emo">🌸</span>
+      <div class="prod-cat">Limpieza · Micelar</div>
+      <div class="prod-nom">NIVEA Rose Water</div>
+      <p class="prod-desc">Agua micelar con extracto de rosas naturales. Limpieza suave que respeta la barrera hidrolipídica de la piel.</p>
+      <div class="prod-footer-row">
+        <span class="prod-price">Bs. 62 <span class="prod-price-old">Bs. 75</span></span>
+        <button class="btn-agregar" data-bs-toggle="modal" data-bs-target="#mProd">+ Agregar</button>
+      </div>
+    </div>
+    <div class="prod-card fu d2">
+       <img src="img5.jpg" class="prod-img">
+      <div class="prod-cat">Natural · Orgánico</div>
+      <div class="prod-nom">NIVEA Naturally Good</div>
+      <p class="prod-desc">98% ingredientes de origen natural. Aceite de argán orgánico certificado para una piel nutrida con conciencia real.</p>
+      <div class="prod-footer-row">
+        <span class="prod-price">Bs. 78</span>
+        <button class="btn-agregar" data-bs-toggle="modal" data-bs-target="#mProd">+ Agregar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ASESÓRATE ══ -->
+<section id="asesorate">
+  <div class="ases-deco"></div>
+  <div class="ases-deco2"></div>
+  <div class="container" style="position:relative;z-index:2;">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <span class="ases-tag">100% gratuito</span>
+        <h2 class="ases-h">Descubrí<br/>tu rutina<br/>ideal. ✨</h2>
+        <p class="ases-sub">Nuestras asesoras analizan tu tipo de piel y te recomiendan exactamente lo que necesitás. Sin presión, sin ventas agresivas.</p>
+        <div class="ben-item">
+          <div class="ben-icon">🔬</div>
+          <div><h6>Diagnóstico de piel gratuito</h6><p>Evaluación personalizada en tienda o por WhatsApp. Resultados inmediatos.</p></div>
+        </div>
+        <div class="ben-item">
+          <div class="ben-icon">💆</div>
+          <div><h6>Mini ritual de prueba</h6><p>Probá las texturas NIVEA antes de comprar. Sentí la diferencia con tus propias manos.</p></div>
+        </div>
+        <div class="ben-item">
+          <div class="ben-icon">🎁</div>
+          <div><h6>Kit de bienvenida</h6><p>Primera visita con regalo sorpresa y acceso al programa Piel NIVEA con beneficios exclusivos.</p></div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="form-box">
+          <h4>Agenda tu asesoría <span style="color:var(--gold);">→</span></h4>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="lbl">Nombre completo</label>
+              <input type="text" class="form-control" placeholder="Tu nombre"/>
+            </div>
+            <div class="col-md-6">
+              <label class="lbl">WhatsApp</label>
+              <input type="tel" class="form-control" placeholder="+591 xxxxxxx"/>
+            </div>
+            <div class="col-12">
+              <label class="lbl">¿Cuál es tu mayor preocupación de piel?</label>
+              <select class="form-select">
+                <option value="">Seleccioná una opción</option>
+                <option>Resequedad e hidratación</option>
+                <option>Manchas y tono irregular</option>
+                <option>Arrugas y signos de edad</option>
+                <option>Piel sensible o irritación</option>
+                <option>Protección solar</option>
+                <option>Limpieza y poros</option>
+                <option>No sé — necesito diagnóstico completo</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="lbl">Correo electrónico</label>
+              <input type="email" class="form-control" placeholder="tu@correo.com"/>
+            </div>
+            <div class="col-12 mt-1">
+              <button class="btn-enviar" data-bs-toggle="modal" data-bs-target="#mThanks">
+                Quiero mi asesoría gratis 🌸
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LÍNEAS NIVEA ══ -->
+<section id="lineas">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
+      <div>
+        <span class="s-tag">Distribuidora oficial</span>
+        <h2 class="s-h">Líneas<br/>NIVEA.</h2>
+      </div>
+    </div>
+
+    <div class="pills-wrap">
+      <ul class="nav nav-pills" id="linTab">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tFacial">Cuidado Facial</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tCorp">Corporal</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tSolar">Solar</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tNat">Naturally Good</button></li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- FACIAL -->
+        <div class="tab-pane fade show active" id="tFacial">
+          <div class="row g-4">
+            <div class="col-md-4"><div class="lin-card">
+              <div class="lin-img" style="background:linear-gradient(135deg,var(--sky-lt),var(--sky-bg));"> <img src="img2.png" class="prod-img"></div>
+              <div class="lin-body">
+                <div class="lin-cat">Anti-manchas</div>
+                <div class="lin-nom">Luminous630® Sérum</div>
+                <p class="lin-desc">Molécula patentada que actúa sobre la melanina. Resultados visibles en 4 semanas. El más avanzado de la línea.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="lin-price">Bs. 120</span>
+                  <button class="btn-lin" data-bs-toggle="modal" data-bs-target="#mProd">Ver más</button>
+                </div>
+              </div>
+            </div></div>
+            <div class="col-md-4"><div class="lin-card">
+              <div class="lin-img" style="background:linear-gradient(135deg,#d4e0ff,#eaefff);"> <img src="img2.jpg" class="prod-img"></div>
+              <div class="lin-body">
+                <div class="lin-cat">Anti-edad</div>
+                <div class="lin-nom">Q10 Power Day Cream</div>
+                <p class="lin-desc">Q10 + creatina para piel firme y luminosa. Hidratación intensa de día con protección activa contra el envejecimiento.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="lin-price">Bs. 135</span>
+                  <button class="btn-lin" data-bs-toggle="modal" data-bs-target="#mProd">Ver más</button>
+                </div>
+              </div>
+            </div></div>
+            <div class="col-md-4"><div class="lin-card">
+              <div class="lin-img" style="background:linear-gradient(135deg,#fde6ea,#ffd4e0);"> <img src="img12.jpg" class="prod-img"></div>
+              <div class="lin-body">
+                <div class="lin-cat">Limpieza micelar</div>
+                <div class="lin-nom">Rose Water Micelar</div>
+                <p class="lin-desc">Rosas reales para limpieza suave y eficaz. Remueve maquillaje sin irritar ni resecar la piel sensible.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="lin-price">Bs. 62</span>
+                  <button class="btn-lin" data-bs-toggle="modal" data-bs-target="#mProd">Ver más</button>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </div>
+        <!-- CORPORAL -->
+        <div class="tab-pane fade" id="tCorp">
+          <div class="row g-4">
+            <div class="col-md-4"><div class="lin-card">
+              <div class="lin-img" style="background:linear-gradient(135deg,var(--sky-lt),var(--sky-bg));"> <img src="img1.jpg" class="prod-img"></div>
+              <div class="lin-body">
+                <div class="lin-cat">Hidratación clásica</div>
+                <div class="lin-nom">NIVEA Crème Tapa Azul</div>
+                <p class="lin-desc">118 años de confianza. Eucerit® patentado para hidratación profunda en todo el cuerpo, cara y manos.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="lin-price">Bs. 45</span>
+                  <button class="btn-lin" data-bs-toggle="modal" data-bs-target="#mProd">Ver más</button>
+                </div>
+              </div>
+            </div></div>
+            <div class="col-md-4"><div class="lin-card">
+              <div class="lin-img" style="background:linear-gradient(135deg,#e6fff0,#ccf5dc);"> <img src="img11.jpg" class="prod-img"></div>
+              <div class="lin-body">
+                <div class="lin-cat">Protección 48h</div>
+                <div class="lin-nom">Desodorante NIVEA</div>
+                <p class="lin-desc">Protección confiable y duradera. Disponible en fórmulas sin alcohol para piel sensible y delicada.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="lin-price">Bs. 38</span>
+                  <button class="btn-lin" data-bs-toggle="modal" data-bs-target="#mProd">Ver más</button>
+                </div>
+              </div>
+            </div></div>
+            <div class="col-md-4"><div class="lin-card">
+              <div class="lin-img" style="background:linear-gradient(135deg,#fff0e6,#fdd4aa);"> <img src="img10.jpg" class="prod-img"></div>
+              <div class="lin-body">
+                <div class="lin-cat">Nutrición intensa</div>
+                <div class="lin-nom">NIVEA Body Milk</div>
+                <p class="lin-desc">Loción de absorción rápida que nutre profundamente. Piel suave y sedosa desde la primera aplicación.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="lin-price">Bs. 55</span>
+                  <button class="btn-lin" data-bs-toggle="modal" data-bs-target="#mProd">Ver más</button>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </div>
+        <!-- SOLAR -->
+        <div class="tab-pane fade" id="tSolar">
+          <div class="row g-4">
+            <div class="col-md-4"><div class="lin-card">
+              <div class="lin-img" style="background:linear-gradient(135deg,#fff9cc,#ffe87a);"> <img src="img9.jpg" class="prod-img"></div>
+              <div class="lin-body">
+                <div class="lin-cat">Protección máxima</div>
+                <div class="lin-nom">NIVEA Sun SPF50</div>
+                <p class="lin-desc">Escudo UVA/UVB de alta protección. Invisible y de secado ultra rápido. Esencial en La Paz por la altitud.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="lin-price">Bs. 95</span>
+                  <button class="btn-lin" data-bs-toggle="modal" data-bs-target="#mProd">Ver más</button>
+                </div>
+              </div>
+            </div></div>
+            <div class="col-md-4"><div class="lin-card">
+              <div class="lin-img" style="background:linear-gradient(135deg,#ffecc8,#ffdc88);"> <img src="img8.jpg" class="prod-img"></div>
+              <div class="lin-body">
+                <div class="lin-cat">Uso diario</div>
+                <div class="lin-nom">NIVEA Sun SPF30</div>
+                <p class="lin-desc">Protección cotidiana ligera y cómoda. Textura fluida sin sensación grasosa. Perfecta para el día a día.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="lin-price">Bs. 72</span>
+                  <button class="btn-lin" data-bs-toggle="modal" data-bs-target="#mProd">Ver más</button>
+                </div>
+              </div>
+            </div></div>
+            <div class="col-md-4"><div class="lin-card">
+              <div class="lin-img" style="background:linear-gradient(135deg,var(--sky-lt),#b8e8d8);"> <img src="img7.jpg" class="prod-img"></div>
+              <div class="lin-body">
+                <div class="lin-cat">After sun</div>
+                <div class="lin-nom">NIVEA After Sun</div>
+                <p class="lin-desc">Gel calmante con aloe vera para después de la exposición solar. Alivia y repara la piel dañada por el sol.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="lin-price">Bs. 58</span>
+                  <button class="btn-lin" data-bs-toggle="modal" data-bs-target="#mProd">Ver más</button>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </div>
+        <!-- NATURALLY GOOD -->
+        <div class="tab-pane fade" id="tNat">
+          <div class="row g-4">
+            <div class="col-md-4"><div class="lin-card">
+              <div class="lin-img" style="background:linear-gradient(135deg,#d4e8c8,#b8dca0);"> <img src="img6.jpg" class="prod-img"></div>
+              <div class="lin-body">
+                <div class="lin-cat">Orgánico certificado</div>
+                <div class="lin-nom">Naturally Good Argán</div>
+                <p class="lin-desc">98% ingredientes naturales. Aceite de argán orgánico certificado para nutrición profunda y consciente.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="lin-price">Bs. 78</span>
+                  <button class="btn-lin" data-bs-toggle="modal" data-bs-target="#mProd">Ver más</button>
+                </div>
+              </div>
+            </div></div>
+            <div class="col-md-4"><div class="lin-card">
+              <div class="lin-img" style="background:linear-gradient(135deg,#e8f5cc,#c8e898);"> <img src="img5.jpg" class="prod-img"></div>
+              <div class="lin-body">
+                <div class="lin-cat">Aloe vera</div>
+                <div class="lin-nom">Naturally Good Aloe</div>
+                <p class="lin-desc">Extracto de aloe puro para calmar, hidratar y regenerar. Sin parabenos, colorantes ni siliconas artificiales.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="lin-price">Bs. 72</span>
+                  <button class="btn-lin" data-bs-toggle="modal" data-bs-target="#mProd">Ver más</button>
+                </div>
+              </div>
+            </div></div>
+            <div class="col-md-4"><div class="lin-card">
+              <div class="lin-img" style="background:linear-gradient(135deg,#f5e8c8,#e8d0a0);"> <img src="img13.jpg" class="prod-img"></div>
+              <div class="lin-body">
+                <div class="lin-cat">Camomila</div>
+                <div class="lin-nom">Naturally Good Camomila</div>
+                <p class="lin-desc">Extracto de camomila para pieles sensibles. Calma la irritación y refuerza la barrera protectora de la piel.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="lin-price">Bs. 75</span>
+                  <button class="btn-lin" data-bs-toggle="modal" data-bs-target="#mProd">Ver más</button>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACTO ══ -->
+<section id="contacto">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5">
+        <span class="s-tag">Encontranos</span>
+        <h2 class="s-h" style="margin-bottom:1.5rem;">Visitanos en<br/>Miraflores. 📍</h2>
+
+        <div class="ct-box">
+          <div class="ct-row">
+            <div class="ct-icon">📍</div>
+            <div><div class="ct-lbl">Dirección</div><div class="ct-val">Miraflores, La Paz, Bolivia</div></div>
+          </div>
+          <div class="ct-row">
+            <div class="ct-icon">🕐</div>
+            <div><div class="ct-lbl">Horario</div><div class="ct-val">Lun – Sáb: 9:00 – 19:00</div></div>
+          </div>
+          <div class="ct-row">
+            <div class="ct-icon">📱</div>
+            <div><div class="ct-lbl">WhatsApp Business</div><div class="ct-val">+591 75801987 · Respuesta en 2 hrs</div></div>
+          </div>
+          <div class="ct-row">
+            <div class="ct-icon">📧</div>
+            <div><div class="ct-lbl">Email</div><div class="ct-val">cuteskinco@gmail.com</div></div>
+          </div>
+        </div>
+
+        <div class="social-row">
+          <a href="#" class="s-pill">📸 Instagram</a>
+          <a href="#" class="s-pill">🎵 TikTok</a>
+          <a href="#" class="s-pill">💬 WhatsApp</a>
+        </div>
+
+        <div class="hash-box">
+          <div class="h-label">Hashtag oficial</div>
+          <div class="h-val">#MiRitualNIVEA</div>
+          <div class="h-desc">Compartí tu rutina y aparecé en nuestra comunidad Piel NIVEA 🌸</div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="map-placeholder">
+          <div>
+            <span class="pin">📍</span>
+            <p style="font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:800;color:var(--navy);margin:0;">Cute Skin Co. Bolivia</p>
+            <p style="font-size:.8rem;color:#7a8fa0;margin:.2rem 0 0;">Miraflores · La Paz</p>
+          </div>
+        </div>
+
+        <div style="background:var(--sky-bg);border-radius:20px;padding:2rem;border:1px solid rgba(59,143,232,.12);">
+          <h5 style="font-family:'Syne',sans-serif;font-weight:800;color:var(--navy);margin-bottom:1.2rem;">Envianos un mensaje</h5>
+          <div class="msg-form row g-3">
+            <div class="col-md-6">
+              <input type="text" class="form-control" placeholder="Tu nombre"/>
+            </div>
+            <div class="col-md-6">
+              <input type="email" class="form-control" placeholder="tu@correo.com"/>
+            </div>
+            <div class="col-12">
+              <textarea class="form-control" rows="3" placeholder="¿En qué podemos ayudarte?" style="resize:none;"></textarea>
+            </div>
+            <div class="col-12">
+              <button class="btn-msg" data-bs-toggle="modal" data-bs-target="#mMsg">Enviar mensaje →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="ft-brand">
+          <img src="img.png" alt="Logo" class="ft-logo"/>
+          <span class="ft-name">Cute Skin <span>&</span> Co</span>
+        </div>
+        <div class="ft-slogan">"Tu piel, nuestra pasión" ✨</div>
+        <p style="font-size:.99rem;color:rgba(255,255,255,0.45);margin-top:1rem;line-height:1.8;">Distribuidora especializada de productos NIVEA en Bolivia.<br/>Miraflores, La Paz · S.R.L. · 2026</p>
+      </div>
+      <div class="col-lg-2">
+        <h6>Navegar</h6>
+        <a href="#inicio">Inicio</a>
+        <a href="#productos">Productos</a>
+        <a href="#asesorate">Asesórate gratis</a>
+        <a href="#lineas">Líneas NIVEA</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <div class="col-lg-3">
+        <h6>Líneas NIVEA</h6>
+        <a href="#">Cuidado Facial</a>
+        <a href="#">Corporal</a>
+        <a href="#">Solar SPF</a>
+        <a href="#">Naturally Good</a>
+        <a href="#">Anti-Edad Q10</a>
+      </div>
+      <div class="col-lg-3">
+        <h6>Comunidad</h6>
+        <a href="#">#MiRitualNIVEA</a>
+        <a href="#">Programa Piel NIVEA</a>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">WhatsApp Business</a>
+      </div>
+    </div>
+    <hr class="mt-5"/>
+    <p class="ft-copy">© 2026 Cute Skin Co. Bolivia S.R.L. · Hecho con 💙 en La Paz, Bolivia</p>
+  </div>
+</footer>
+
+<!-- ══ MODAL PRODUCTO ══ -->
+<div class="modal fade" id="mProd" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title">✅ Producto agregado</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" style="padding:2rem;">
+        <p style="color:#555;">Producto agregado a tu carrito correctamente.</p>
+        <div class="alert" style="background:var(--sky-bg);border:1px solid rgba(59,143,232,.15);border-radius:14px;font-size:.85rem;color:var(--navy);margin-top:1rem;">
+          💡 ¿No sabés si este producto es el ideal para tu piel? <strong>El diagnóstico es gratuito.</strong> Escribinos por WhatsApp.
+        </div>
+      </div>
+      <div class="modal-footer" style="border:none;padding:0 2rem 1.5rem;">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal" style="border-radius:30px;font-size:.85rem;font-weight:700;">Seguir viendo</button>
+        <button class="btn" style="border-radius:30px;font-size:.85rem;font-weight:700;background:var(--sky);color:#fff;border:none;">Ver carrito 🛒</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL GRACIAS ══ -->
+<div class="modal fade" id="mThanks" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title">🌸 ¡Listo! Te contactamos pronto</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center" style="padding:2.5rem;">
+        <img src="logo_cuteskin.png" alt="Cute Skin" style="width:100px;height:100px;object-fit:contain;border-radius:50%;margin-bottom:1.2rem;"/>
+        <h5 style="font-family:'Syne',sans-serif;font-weight:800;color:var(--navy);margin-bottom:.6rem;">¡Solicitud recibida!</h5>
+        <p style="color:#666;font-size:.88rem;line-height:1.8;">Una asesora se pondrá en contacto en menos de <strong>2 horas</strong>. Seguinos como <strong>@cuteskinco.bolivia</strong> para tips de skincare diarios.</p>
+        <div style="background:var(--sky-bg);border-radius:14px;padding:1rem;margin-top:1.2rem;border:1px solid rgba(59,143,232,.15);">
+          <p style="font-size:.82rem;color:var(--navy);margin:0;font-weight:700;">Código de bienvenida: <span style="color:var(--sky);font-size:1.05rem;">SKIN10</span> — 10% en tu primera compra 🎁</p>
+        </div>
+      </div>
+      <div class="modal-footer justify-content-center" style="border:none;padding-bottom:1.5rem;">
+        <button class="btn" data-bs-dismiss="modal" style="border-radius:30px;padding:.6rem 2rem;background:var(--sky);color:#fff;border:none;font-weight:800;font-family:'Nunito',sans-serif;">¡Perfecto, gracias! 💙</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL MENSAJE ══ -->
+<div class="modal fade" id="mMsg" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title">📩 Mensaje enviado</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" style="padding:2rem;">
+        <p style="color:#444;">Recibimos tu mensaje. Te responderemos en menos de 2 horas.</p>
+        <div class="alert alert-success" style="border-radius:14px;font-size:.85rem;">
+          ✅ ¿Querés respuesta más rápida? Escribinos directamente por WhatsApp Business.
+        </div>
+      </div>
+      <div class="modal-footer" style="border:none;padding:0 2rem 1.5rem;">
+        <button class="btn" data-bs-dismiss="modal" style="border-radius:30px;font-size:.85rem;font-weight:700;background:var(--sky);color:#fff;border:none;font-family:'Nunito',sans-serif;">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ OFFCANVAS CATÁLOGO ══ -->
+<div class="offcanvas offcanvas-end" id="catalogoCanvas" tabindex="-1">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Catálogo NIVEA 🧴</h5>
+    <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <p style="font-size:.82rem;color:#888;margin-bottom:1.2rem;">Todos los productos disponibles en Cute Skin Co. Bolivia.</p>
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item d-flex justify-content-between">🧴 NIVEA Crème Tapa Azul <span class="badge" style="background:var(--gold);color:#fff;">⭐ Estrella</span></li>
+      <li class="list-group-item d-flex justify-content-between">✨ Luminous630® <span class="badge" style="background:var(--sky);color:#fff;">Nuevo</span></li>
+      <li class="list-group-item d-flex justify-content-between">💙 Q10 Power <span class="badge" style="background:var(--sky);color:#fff;">Nuevo</span></li>
+      <li class="list-group-item d-flex justify-content-between">🌸 Rose Water Micelar <span class="badge bg-success">Stock</span></li>
+      <li class="list-group-item d-flex justify-content-between">☀️ Sun SPF50 <span class="badge bg-success">Stock</span></li>
+      <li class="list-group-item d-flex justify-content-between">☀️ Sun SPF30 <span class="badge bg-success">Stock</span></li>
+      <li class="list-group-item d-flex justify-content-between">🌿 Naturally Good Argán <span class="badge bg-success">Stock</span></li>
+      <li class="list-group-item d-flex justify-content-between">🌱 Naturally Good Aloe <span class="badge bg-success">Stock</span></li>
+      <li class="list-group-item d-flex justify-content-between">🌼 Naturally Good Camomila <span class="badge bg-success">Stock</span></li>
+      <li class="list-group-item d-flex justify-content-between">🛡️ Desodorantes <span class="badge bg-success">Stock</span></li>
+      <li class="list-group-item d-flex justify-content-between">🧡 Body Milk <span class="badge bg-success">Stock</span></li>
+      <li class="list-group-item d-flex justify-content-between">🌤️ After Sun <span class="badge bg-success">Stock</span></li>
+    </ul>
+    <a href="#asesorate" class="btn w-100 mt-4" style="border-radius:30px;background:var(--sky);color:#fff;font-weight:800;font-family:'Nunito',sans-serif;" data-bs-dismiss="offcanvas">
+      Quiero asesoría gratuita 🌸
+    </a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// cursor
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,.prod-card,.lin-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>curR.classList.add('big'));
+  el.addEventListener('mouseleave',()=>curR.classList.remove('big'));
+});
+
+// nav scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>60));
+
+// fade-up on scroll
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll('.prod-card,.lin-card,.ben-item,.ct-row,.fu').forEach(el=>{
+  el.classList.add('fu');io.observe(el);
+});
+</script>
+</body>
+</html>
